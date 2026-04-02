@@ -30,7 +30,78 @@
         },
         "description": "Adds a new school after validating name, address, latitude and longitude."
       },
-      "response": []
+      "response": [
+        {
+          "name": "201 - School added successfully",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Green Valley High School\",\n  \"address\": \"12 MG Road, Bengaluru\",\n  \"latitude\": 12.9716,\n  \"longitude\": 77.5946\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/addSchool",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "addSchool"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"School added successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Green Valley High School\",\n    \"address\": \"12 MG Road, Bengaluru\",\n    \"latitude\": 12.9716,\n    \"longitude\": 77.5946\n  }\n}"
+        },
+        {
+          "name": "400 - Validation failed",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"address\": \"\",\n  \"latitude\": 123,\n  \"longitude\": 200\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/addSchool",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "addSchool"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"msg\": \"name is required\"\n    },\n    {\n      \"msg\": \"address is required\"\n    },\n    {\n      \"msg\": \"latitude must be a valid number between -90 and 90\"\n    },\n    {\n      \"msg\": \"longitude must be a valid number between -180 and 180\"\n    }\n  ]\n}"
+        }
+      ]
     },
     {
       "name": "List Schools By Proximity",
@@ -58,7 +129,80 @@
         },
         "description": "Fetches all schools sorted by nearest distance from user coordinates."
       },
-      "response": []
+      "response": [
+        {
+          "name": "200 - Schools sorted by distance",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/listSchools?latitude=12.9611&longitude=77.6387",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "listSchools"
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "12.9611"
+                },
+                {
+                  "key": "longitude",
+                  "value": "77.6387"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"count\": 2,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Green Valley High School\",\n      \"address\": \"12 MG Road, Bengaluru\",\n      \"latitude\": 12.9716,\n      \"longitude\": 77.5946,\n      \"distanceKm\": 4.65\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Sunrise Public School\",\n      \"address\": \"Whitefield Main Road, Bengaluru\",\n      \"latitude\": 12.9698,\n      \"longitude\": 77.7500,\n      \"distanceKm\": 12.47\n    }\n  ]\n}"
+        },
+        {
+          "name": "400 - Invalid query params",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/listSchools?latitude=1000&longitude=2000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "listSchools"
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "1000"
+                },
+                {
+                  "key": "longitude",
+                  "value": "2000"
+                }
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"msg\": \"latitude query param must be between -90 and 90\"\n    },\n    {\n      \"msg\": \"longitude query param must be between -180 and 180\"\n    }\n  ]\n}"
+        }
+      ]
     }
   ],
   "variable": [

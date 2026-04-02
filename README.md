@@ -163,3 +163,70 @@ Set `baseUrl` in Postman variable:
 
 - Local: `http://localhost:3000`
 - Live: `https://your-deployed-api-url`
+
+## Assignment Deliverable Status
+
+### Deliverable 1 - Source code repository with complete API implementation
+
+Status: Completed in this repository.
+
+Includes:
+
+- MySQL schema in `schema.sql`
+- Add School API (`POST /addSchool`)
+- List Schools API (`GET /listSchools` with proximity sorting)
+- Input validation via `express-validator`
+- Postman collection under `postman/`
+
+### Deliverable 2 - Live API endpoints accessible for testing
+
+Status: Pending deployment.
+
+Recommended fastest path (Render):
+
+1. Push this repo to GitHub.
+2. Create a managed MySQL instance (Railway/Aiven/PlanetScale or existing cloud MySQL).
+3. Run `schema.sql` on the live database.
+4. Create a Render Web Service from this repository.
+5. Configure environment variables in Render:
+  - `PORT=3000`
+  - `DB_HOST`
+  - `DB_USER`
+  - `DB_PASSWORD`
+  - `DB_NAME`
+  - `DB_PORT`
+6. Build command: `npm install`
+7. Start command: `npm start`
+8. Verify endpoints:
+  - `GET /`
+  - `POST /addSchool`
+  - `GET /listSchools?latitude=12.9611&longitude=77.6387`
+
+Submission value for deliverable 2 should be your live base URL, for example:
+
+`https://your-service-name.onrender.com`
+
+### Deliverable 3 - Postman collection shared via email or shared link
+
+Status: Collection prepared and documented; share link/email step pending.
+
+Completed in repo:
+
+- Collection file: `postman/School-Management-APIs.postman_collection.json`
+- Includes request payloads and saved example responses (success + validation errors) for both APIs
+
+To finish:
+
+1. Import collection in Postman.
+2. Update `baseUrl` variable to your live URL.
+3. Use Postman "Share" to generate a public/team link, or export JSON and email it.
+
+Submission value for deliverable 3 should be that Postman share URL (or confirmation that JSON file was emailed).
+
+## Submission Template
+
+You can paste this directly into the form after deployment/share:
+
+- Deliverable 1: `<your GitHub repository URL>`
+- Deliverable 2: `<your live API base URL>`
+- Deliverable 3: `<your Postman shared collection URL or note that JSON was emailed>`

@@ -27,10 +27,13 @@ async function addSchool(req, res) {
       },
     });
   } catch (error) {
+    const errorMessage = error.sqlMessage || error.message || "Unknown database error";
+
     return res.status(500).json({
       success: false,
       message: "Failed to add school",
-      error: error.message,
+      error: errorMessage,
+      errorCode: error.code || "DB_ERROR",
     });
   }
 }
@@ -66,10 +69,13 @@ async function listSchools(req, res) {
       data: schoolsWithDistance,
     });
   } catch (error) {
+    const errorMessage = error.sqlMessage || error.message || "Unknown database error";
+
     return res.status(500).json({
       success: false,
       message: "Failed to list schools",
-      error: error.message,
+      error: errorMessage,
+      errorCode: error.code || "DB_ERROR",
     });
   }
 }
