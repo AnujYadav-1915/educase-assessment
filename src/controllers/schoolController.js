@@ -1,4 +1,4 @@
-const pool = require("../config/db");
+const { pool } = require("../config/db");
 const { haversineDistanceKm } = require("../utils/distance");
 
 async function addSchool(req, res) {

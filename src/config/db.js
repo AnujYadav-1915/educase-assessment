@@ -11,4 +11,16 @@ const pool = mysql.createPool({
   queueLimit: 0,
 });
 
-module.exports = pool;
+async function checkDatabaseConnection() {
+  const connection = await pool.getConnection();
+  try {
+    await connection.ping();
+  } finally {
+    connection.release();
+  }
+}
+
+module.exports = {
+  pool,
+  checkDatabaseConnection,
+};

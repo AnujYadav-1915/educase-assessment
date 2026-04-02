@@ -6,6 +6,7 @@ This project implements the required APIs using Node.js, Express.js, and MySQL.
 
 - Add School API: `POST /addSchool`
 - List Schools API: `GET /listSchools?latitude=<value>&longitude=<value>`
+- Health API: `GET /health`
 - Input validation with `express-validator`
 - Proximity sorting using Haversine distance formula
 
@@ -50,7 +51,7 @@ npm install
 cp .env.example .env
 ```
 
-Update `.env` with your MySQL credentials.
+Update `.env` with your MySQL credentials. Replace `DB_PASSWORD=your_mysql_password` with your real password. The app boots without MySQL, but `POST /addSchool` and `GET /listSchools` only work after the database credentials are valid.
 
 3. Create DB and table:
 
@@ -65,6 +66,14 @@ npm run dev
 ```
 
 Server runs on `http://localhost:3000` by default.
+
+5. Verify locally:
+
+```bash
+curl http://localhost:3000/
+curl http://localhost:3000/health
+curl "http://localhost:3000/listSchools?latitude=12.9611&longitude=77.6387"
+```
 
 ## API Documentation
 
@@ -158,6 +167,7 @@ Make sure to set the environment variables in the hosting dashboard:
 Import the collection from:
 
 - `postman/School-Management-APIs.postman_collection.json`
+- `postman/School-Management-APIs.postman_environment.json`
 
 Set `baseUrl` in Postman variable:
 
@@ -188,17 +198,19 @@ Recommended fastest path (Render):
 2. Create a managed MySQL instance (Railway/Aiven/PlanetScale or existing cloud MySQL).
 3. Run `schema.sql` on the live database.
 4. Create a Render Web Service from this repository.
-5. Configure environment variables in Render:
+5. If Render asks for configuration, use `render.yaml` from this repo.
+6. Configure environment variables in Render:
   - `PORT=3000`
   - `DB_HOST`
   - `DB_USER`
   - `DB_PASSWORD`
   - `DB_NAME`
   - `DB_PORT`
-6. Build command: `npm install`
-7. Start command: `npm start`
-8. Verify endpoints:
+7. Build command: `npm install`
+8. Start command: `npm start`
+9. Verify endpoints:
   - `GET /`
+  - `GET /health`
   - `POST /addSchool`
   - `GET /listSchools?latitude=12.9611&longitude=77.6387`
 
@@ -213,13 +225,15 @@ Status: Collection prepared and documented; share link/email step pending.
 Completed in repo:
 
 - Collection file: `postman/School-Management-APIs.postman_collection.json`
+- Environment file: `postman/School-Management-APIs.postman_environment.json`
 - Includes request payloads and saved example responses (success + validation errors) for both APIs
 
 To finish:
 
 1. Import collection in Postman.
-2. Update `baseUrl` variable to your live URL.
-3. Use Postman "Share" to generate a public/team link, or export JSON and email it.
+2. Import the environment file.
+3. Update `baseUrl` variable to your live URL.
+4. Use Postman "Share" to generate a public/team link, or export JSON and email it.
 
 Submission value for deliverable 3 should be that Postman share URL (or confirmation that JSON file was emailed).
 
