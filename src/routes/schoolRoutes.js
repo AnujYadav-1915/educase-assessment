@@ -1,14 +1,11 @@
-const express = require("express");
-const { addSchool, listSchools } = require("../controllers/schoolController");
-const {
-  addSchoolValidation,
-  listSchoolValidation,
-  handleValidationErrors,
-} = require("../validators/schoolValidator");
+const express = require('express');
+const { addSchool, listSchools } = require('../controllers/schoolController');
+const { validateAddSchool, validateListSchools } = require('../validators/schoolValidator');
 
 const router = express.Router();
 
-router.post("/addSchool", addSchoolValidation, handleValidationErrors, addSchool);
-router.get("/listSchools", listSchoolValidation, handleValidationErrors, listSchools);
+router.post('/addSchool', validateAddSchool, addSchool);
+router.get('/listSchools', validateListSchools, listSchools);
 
 module.exports = router;
+

@@ -1,86 +1,57 @@
-const { pool } = require("../config/db");
-const { haversineDistanceKm } = require("../utils/distance");
+const db = require('../config/db');
+const { calculateDistance } = require('../utils/distance');
 
-async function addSchool(req, res) {
+// Add a new school
+const addSchool = async (req, res) => {
   try {
     const { name, address, latitude, longitude } = req.body;
 
-    const insertQuery =
-      "INSERT INTO schools (name, address, latitude, longitude) VALUES (?, ?, ?, ?)";
-
-    const [result] = await pool.execute(insertQuery, [
-      name.trim(),
-      address.trim(),
-      Number(latitude),
-      Number(longitude),
-    ]);
+    const query = 'INSERT INTO schools (name, address, latitude, longitude) VALUES (?, ?, ?, ?)';
+    const [result] = await db.execute(query, [name, address, latitude, longitude]);
 
     return res.status(201).json({
-      success: true,
-      message: "School added successfully",
-      data: {
-        id: result.insertId,
-        name,
-        address,
-        latitude: Number(latitude),
-        longitude: Number(longitude),
-      },
+      message: 'School added successfully',
+      schoolId: result.insertId
     });
   } catch (error) {
-    const errorMessage = error.sqlMessage || error.message || "Unknown database error";
-
-    return res.status(500).json({
-      success: false,
-      message: "Failed to add school",
-      error: errorMessage,
-      errorCode: error.code || "DB_ERROR",
-    });
+    console.error('Error adding school:', error);
+    return res.status(500).json({ error: 'Database error occurred' });
   }
-}
+};
 
-async function listSchools(req, res) {
+// List all schools sorted by distance from specified user coordinates
+const listSchools = async (req, res) => {
   try {
-    const userLatitude = Number(req.query.latitude);
-    const userLongitude = Number(req.query.longitude);
+    const userLat = parseFloat(req.query.latitude);
+    const userLon = parseFloat(req.query.longitude);
 
-    const [schools] = await pool.execute(
-      "SELECT id, name, address, latitude, longitude FROM schools"
-    );
+    const [rows] = await db.execute('SELECT * FROM schools');
 
-    const schoolsWithDistance = schools
-      .map((school) => {
-        const distanceKm = haversineDistanceKm(
-          userLatitude,
-          userLongitude,
-          Number(school.latitude),
-          Number(school.longitude)
-        );
+    const schoolsWithDistance = rows.map((school) => {
+      const distance = calculateDistance(
+        userLat,
+        userLon,
+        parseFloat(school.latitude),
+        parseFloat(school.longitude)
+      );
 
-        return {
-          ...school,
-          distanceKm: Number(distanceKm.toFixed(2)),
-        };
-      })
-      .sort((a, b) => a.distanceKm - b.distanceKm);
-
-    return res.status(200).json({
-      success: true,
-      count: schoolsWithDistance.length,
-      data: schoolsWithDistance,
+      return {
+        ...school,
+        distance: parseFloat(distance.toFixed(2))
+      };
     });
+
+    schoolsWithDistance.sort((a, b) => a.distance - b.distance);
+
+    return res.status(200).json(schoolsWithDistance);
   } catch (error) {
-    const errorMessage = error.sqlMessage || error.message || "Unknown database error";
-
-    return res.status(500).json({
-      success: false,
-      message: "Failed to list schools",
-      error: errorMessage,
-      errorCode: error.code || "DB_ERROR",
-    });
+    console.error('Error fetching schools:', error);
+    return res.status(500).json({ error: 'Failed to fetch schools' });
   }
-}
+};
 
 module.exports = {
   addSchool,
-  listSchools,
+  listSchools
 };
+
